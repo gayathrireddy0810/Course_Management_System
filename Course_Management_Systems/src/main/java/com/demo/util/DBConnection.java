@@ -1,0 +1,22 @@
+package com.demo.util;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public final class DBConnection {
+    private static final String URL = "jdbc:mysql://localhost:3306/course_db";
+    private static final String USER = "root";
+    private static final String PASSWORD = "Gayathri@2005"; // Change to your MySQL password.
+
+    private DBConnection() {}
+
+    public static Connection getConnection() throws SQLException {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("MySQL JDBC driver was not found. Check Maven dependencies.", e);
+        }
+        return DriverManager.getConnection(URL, USER, PASSWORD);
+    }
+}
